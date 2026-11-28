@@ -1,0 +1,38 @@
+# MegEstates on Apache / LiteSpeed (Hostinger). Every page goes through index.php.
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Uncomment once SSL is active in hPanel, to send everyone to https
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Private folders and files are never served
+  RewriteRule ^(app|data|tools|video|brief|archive)(/|$) - [F,L]
+  RewriteRule (^|/)\. - [F,L]
+
+  # Anything that isn't a real file is a page
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|md|py|sh|lock|log|ini)$">
+  Require all denied
+</FilesMatch>
+
+# Let browsers keep images, styles and scripts (files are versioned by the site)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>

@@ -6,3 +6,11 @@ video/plates/*/
 video/renders/
 video/plates/
 video/.hyperframes/
+dist/
+
+# Local database and uploads made by the admin
+data/*
+!data/.htaccess
+uploads/*
+!uploads/seed/
+!uploads/.htaccess
