@@ -1,4 +1,4 @@
-<article class="post-card">
+<article class="post-card" data-reveal>
   <a href="<?= url('/blog/' . $post['slug']) ?>">
     <?php if ($post['cover_image']): ?>
       <div class="post-img"><img src="<?= h(img_src($post['cover_image'], 800)) ?>" alt="" loading="lazy" width="800" height="450"></div>

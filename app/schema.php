@@ -185,7 +185,7 @@ function seed(PDO $pdo): void
         ]),
         'cover_image' => 'uploads/seed/gn-aerial-day',
         'layout_image' => 'uploads/seed/gn-layout-plan.png',
-        'tour_url' => 'resort.html',
+        'tour_url' => 'experience.html',
         'image_note' => "Images are artist's impressions of the proposed development. Resort and amenities are subject to approval.",
         'seo_title' => 'Gayatri Nagar Plots near Visakhapatnam | VMRDA Layout | MegEstates',
         'seo_description' => '102 residential plots on 12 m roads in the VMRDA region near Visakhapatnam, with The Lucids Resort proposed at the gate. Get the price list and layout plan.',

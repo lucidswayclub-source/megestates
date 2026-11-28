@@ -125,6 +125,26 @@
     });
   });
 
+  // ---------- Reveal on scroll ----------
+  var reveals = $$('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        seen.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) {
+      // Cards in the same row arrive one after another
+      var siblings = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.hasAttribute('data-reveal'); });
+      el.style.setProperty('--d', (Math.min(siblings.indexOf(el), 5) * 0.08) + 's');
+      seen.observe(el);
+    });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
   // ---------- Conversion on the thank-you page ----------
   var conv = window.MEG_CONVERSION;
   if (conv) {

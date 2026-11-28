@@ -5,7 +5,7 @@ $whatsapp = setting('whatsapp') ?: $phone;
 ?>
 <section class="enquire-block" id="enquire" aria-labelledby="enquire-h">
   <div class="wrap enquire-grid">
-    <div class="enquire-copy">
+    <div class="enquire-copy" data-reveal>
       <h2 id="enquire-h" class="h2"><?= h($heading ?? 'Tell us what you are looking for') ?></h2>
       <p class="lead"><?= h($text ?? 'Location, size and budget. We will send matching options, prices and layout plans on WhatsApp.') ?></p>
       <?php if ($phone || $whatsapp): ?>
@@ -15,7 +15,7 @@ $whatsapp = setting('whatsapp') ?: $phone;
       </div>
       <?php endif ?>
     </div>
-    <div class="form-card">
+    <div class="form-card" data-reveal>
       <?= view('partials/lead_form', ['form_id' => $form_id ?? 'general', 'defaults' => $defaults ?? []]) ?>
     </div>
   </div>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fly in to Gayatri Nagar | MegEstates</title>
+  <meta name="description" content="A drone fly-in to Gayatri Nagar, the MegEstates plotted venture in the VMRDA region, and a 3D build of its layout plan.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="assets/brand/favicon.png" type="image/png">
+  <link rel="canonical" href="experience.html">
+  <meta property="og:title" content="Fly in to Gayatri Nagar | MegEstates">
+  <meta property="og:description" content="102 plots and a resort at the gate, seen from the air.">
+  <meta property="og:image" content="assets/lucids/graded/aerial-dusk.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css?v=20261128">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script>document.documentElement.classList.add('js', 'is-intro');</script>
+  <script>
+    // The live satellite map is only needed when recording the promo film (?film)
+    if (/[?&]film/.test(location.search)) {
+      document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"><\/script>');
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/experience.js?v=20261128"></script>
+</head>
+<body>
+
+  <!-- Designed backdrop: a still Art Deco pattern, gold and platinum light, chandelier rays -->
+  <div class="royal-bg" aria-hidden="true">
+    <i class="rb-glow rb-gold"></i><i class="rb-glow rb-silver"></i><i class="rb-glow rb-deep"></i>
+    <div class="rb-scroll"><i class="rb-pattern"></i><i class="rb-glint"><b></b></i></div>
+    <i class="rb-rays"></i><i class="rb-glow rb-cursor"></i>
+  </div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <!-- The logo assembles in three parts, catches the light, then flies to the nav -->
+      <div class="pre-logo" id="pre-logo">
+        <i class="pl-glow"></i>
+        <img class="pl-mark" src="assets/logo-transparent.png" alt="" width="791" height="517">
+        <img class="pl-arc" src="assets/logo-transparent.png" alt="" width="791" height="517">
+        <img class="pl-words" src="assets/logo-transparent.png" alt="" width="791" height="517">
+        <i class="pl-shine"></i>
+      </div>
+      <p class="pre-kicker">MegEstates presents</p>
+      <p class="pre-title">Gayatri Nagar</p>
+      <div class="pre-line"><i id="pre-bar"></i></div>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="./" aria-label="MegEstates home">
+        <img src="assets/logo-transparent.png" alt="MegEstates" width="791" height="517">
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#tour">The tour</a>
+        <a href="#venture">3D venture</a>
+        <a href="properties/gayatri-nagar-plots-vizag-vmrda">Property details</a>
+        <a href="properties">All properties</a>
+      </nav>
+      <div class="nav-end">
+        <a class="btn btn-gold btn-sm" href="properties/gayatri-nagar-plots-vizag-vmrda#enquire">Get price</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Flight: satellite descent through the clouds onto the venture -->
+    <section class="flight" id="flight" aria-label="Fly in to Gayatri Nagar">
+      <div class="flight-sticky">
+        <!-- Everything the drone camera sees moves together -->
+        <div class="flight-cam" aria-hidden="true">
+          <div class="flight-map" id="flight-map"></div>
+          <canvas class="flight-blur" id="flight-blur"></canvas>
+          <div class="flight-fallback"><img src="assets/lucids/graded/aerial-day.webp" alt=""></div>
+          <div class="flight-haze"></div>
+          <figure class="flight-arrive">
+            <div class="arrive-move">
+              <img class="arrive-soft" src="assets/lucids/graded/aerial-day-soft.webp" alt="" fetchpriority="high" decoding="async">
+              <img class="arrive-feather" src="assets/lucids/graded/aerial-day.webp" alt="" decoding="async">
+              <img class="arrive-solid" src="assets/lucids/graded/aerial-day.webp" alt="" decoding="async">
+            </div>
+          </figure>
+          <div class="flight-air"></div>
+          <div class="flight-labels">
+            <span class="geo" data-z="2.4,6.6" data-ll="79.4,15.6">Andhra Pradesh</span>
+            <span class="geo geo-sea" data-z="2.4,7.4" data-ll="87.6,14.2">Bay of Bengal</span>
+            <span class="geo" data-z="8.2,11.8" data-ll="83.2185,17.6868">Visakhapatnam</span>
+            <span class="geo" data-z="9.4,13.2" data-ll="83.3956,18.1067">Vizianagaram</span>
+          </div>
+          <div class="site-pin" id="site-pin">
+            <i class="ring"></i><i class="ring"></i><i class="dot"></i>
+            <span class="pin-tag">Gayatri Nagar</span>
+          </div>
+          <div class="clouds" id="clouds"></div>
+          <div class="flight-tone"></div>
+        </div>
+        <div class="flight-vignette" aria-hidden="true"></div>
+        <div class="flight-shade" aria-hidden="true"></div>
+        <div class="flare" aria-hidden="true"><i></i></div>
+
+        <!-- Drone viewfinder -->
+        <div class="viewfinder" aria-hidden="true">
+          <i class="vf-corner vf-tl"></i><i class="vf-corner vf-tr"></i><i class="vf-corner vf-bl"></i><i class="vf-corner vf-br"></i>
+          <div class="vf-rec"><b></b>REC <span id="vf-tc">00:00:00:00</span></div>
+          <div class="vf-meta">4K &middot; 24 FPS &middot; LUT MegEstates Gold</div>
+          <div class="reticle" id="reticle"><i></i></div>
+        </div>
+        <button class="fs-btn" type="button" id="fs-btn" aria-label="Watch fullscreen" hidden>
+          <svg class="i-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+          <svg class="i-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+          <span>Fullscreen</span>
+        </button>
+
+        <div class="flight-intro">
+          <p class="eyebrow">MegEstates &middot; Andhra Pradesh</p>
+          <h1 class="display">MegEstates<br><em>Gayatri Nagar</em></h1>
+          <p class="lede">Fly in from orbit to Gayatri Nagar: 102 plots and The Lucids Resort at the gate, in the VMRDA region.</p>
+          <div class="btn-row">
+            <button class="btn btn-gold" type="button" id="autopilot">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+              Play the flight
+            </button>
+            <a class="btn btn-ghost" href="properties/gayatri-nagar-plots-vizag-vmrda">Property details</a>
+          </div>
+        </div>
+
+
+        <div class="hud" aria-hidden="true">
+          <div class="hud-cell"><span>Altitude</span><b id="hud-alt">—</b></div>
+          <div class="hud-cell"><span>Position</span><b>18.0137&deg; N &nbsp;83.3765&deg; E</b></div>
+          <div class="hud-cell hud-compass"><span>Heading</span><b id="hud-hdg">000&deg;</b></div>
+        </div>
+
+        <div class="flight-arrive-copy">
+          <p class="eyebrow">You've arrived</p>
+          <h2 class="display-2">Gayatri Nagar</h2>
+          <p class="lede">The same ground you just flew over, as it's planned. 102 plots on 12 m roads, with a resort at the gate.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#tour">Take the tour</a>
+            <a class="btn btn-ghost" href="properties/gayatri-nagar-plots-vizag-vmrda#enquire">Book a site visit</a>
+          </div>
+          <p class="cap-inline">Artist's impression &middot; resort and amenities are proposed and subject to approval</p>
+        </div>
+
+        <div class="flight-scroll" aria-hidden="true"><i></i><span>Scroll to descend</span></div>
+        <div class="flight-progress" aria-hidden="true"><i id="flight-bar"></i></div>
+        <p class="flight-credit">Imagery &copy; Esri, Maxar, Earthstar Geographics</p>
+      </div>
+    </section>
+
+    <!-- Drone tour of the venture renders -->
+    <section class="tour" id="tour" aria-labelledby="tour-title">
+      <div class="tour-sticky">
+        <h2 class="sr-only" id="tour-title">A drone tour of Gayatri Nagar</h2>
+        <div class="tour-stage" id="tour-stage"></div>
+        <div class="tour-shade" aria-hidden="true"></div>
+        <div class="wrap tour-ui">
+          <div class="tour-copy" id="tour-copy" aria-live="polite"></div>
+          <ol class="tour-rail" id="tour-rail"></ol>
+        </div>
+        <p class="tour-cap">Artist's impression &middot; proposed, subject to approval</p>
+      </div>
+    </section>
+
+    <!-- Numbers from the layout plan -->
+    <section class="section facts" aria-labelledby="facts-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Read from the VMRDA layout plan</p>
+          <h2 id="facts-title" class="h2">Every plot numbered, every road measured, <em>before you visit.</em></h2>
+        </div>
+        <dl class="facts-grid">
+          <div class="fact" data-reveal><dt>Residential plots</dt><dd><span data-count="102">0</span></dd></div>
+          <div class="fact" data-reveal><dt>Internal roads</dt><dd><span data-count="12">0</span><small> m wide</small></dd></div>
+          <div class="fact" data-reveal><dt>Amenity plots</dt><dd><span data-count="13">0</span></dd></div>
+          <div class="fact" data-reveal><dt>From Visakhapatnam</dt><dd>~<span data-count="40">0</span><small> km</small></dd></div>
+        </dl>
+        <p class="note">Distance is straight-line from the city centre. Plot availability is shared on enquiry.</p>
+      </div>
+    </section>
+
+    <!-- 3D venture build follows the scroll -->
+    <section class="plan-film" id="venture" aria-labelledby="plan-title">
+      <div class="plan-sticky">
+        <canvas id="estate" role="img" aria-label="3D concept of Gayatri Nagar built from its layout plan: the plan is surveyed onto the ground, the compound wall and entrance arch rise, roads are laid, plots appear, then the proposed resort is built"></canvas>
+        <div class="plan-vignette" aria-hidden="true"></div>
+        <div class="plan-callouts" id="plan-callouts" aria-hidden="true"></div>
+        <div class="plot-tip" id="plot-tip" hidden></div>
+
+        <!-- Survey readout: live build stats, a compass and a true scale bar -->
+        <div class="plan-hud" aria-hidden="true">
+          <dl class="ph-stats">
+            <div><dt>Plots placed</dt><dd><span id="ph-plots">0</span><small> / 102</small></dd></div>
+            <div><dt>Compound wall</dt><dd><span id="ph-wall">0</span><small>%</small></dd></div>
+            <div><dt>Resort</dt><dd><span id="ph-resort">0</span><small>%</small></dd></div>
+          </dl>
+          <div class="ph-tools">
+            <div class="ph-compass" id="ph-compass">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path class="ph-n" d="M24 6l4.5 18h-9z"/><path class="ph-s" d="M24 42l-4.5-18h9z"/></svg>
+              <span>N</span>
+            </div>
+            <div class="ph-scale"><i id="ph-scale-bar"></i><span id="ph-scale-label">20 m</span></div>
+          </div>
+        </div>
+
+        <header class="plan-head wrap">
+          <p class="eyebrow">Gayatri Nagar &middot; from the layout plan</p>
+          <h2 id="plan-title" class="h2">Watch your plot <em>take shape</em></h2>
+        </header>
+
+        <div class="plan-chapters wrap" id="plan-chapters">
+          <article class="plan-ch"><p class="plan-num"><b>01</b> The survey</p><h3>Drawn from the plan</h3><p>It begins on paper: the VMRDA layout plan, traced onto the ground line for line.</p></article>
+          <article class="plan-ch"><p class="plan-num"><b>02</b> Wall and arch</p><h3>A gated venture</h3><p>A compound wall encloses every boundary, with an entrance arch at the gate. Planned.</p></article>
+          <article class="plan-ch"><p class="plan-num"><b>03</b> The roads</p><h3>Through the gate</h3><p>12 m roads, laid exactly as on the plan, run past every block.</p></article>
+          <article class="plan-ch"><p class="plan-num"><b>04</b> The plots</p><h3>102 plots, numbered</h3><p>Plots rise from the gate northward, each numbered as on the plan. Hover any plot.</p></article>
+          <article class="plan-ch"><p class="plan-num"><b>05</b> The resort</p><h3>A resort at the gate</h3><p>Clubhouse, pool and courts in the south-west open space. Proposed, subject to approval.</p></article>
+          <article class="plan-ch"><p class="plan-num"><b>06</b> The venture</p><h3>Pick your plot</h3><p>See it on the ground with our team, plot numbers and all.</p>
+            <div class="btn-row">
+              <a class="btn btn-gold" href="properties/gayatri-nagar-plots-vizag-vmrda#enquire">Get price &amp; details</a>
+              <a class="btn btn-ghost" href="properties/gayatri-nagar-plots-vizag-vmrda#enquire">Book a site visit</a>
+            </div>
+          </article>
+        </div>
+
+        <ol class="plan-rail" id="plan-rail" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+        <p class="plan-cap">Concept from the layout plan &middot; not to scale</p>
+      </div>
+    </section>
+
+    <!-- One clear next step -->
+    <section class="section xp-cta" id="contact" aria-labelledby="cta-title">
+      <div class="wrap">
+        <p class="eyebrow">Gayatri Nagar &middot; VMRDA region</p>
+        <h2 id="cta-title" class="h2">Get the price list <em>and layout plan</em></h2>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="properties/gayatri-nagar-plots-vizag-vmrda#enquire">Get price &amp; details</a>
+          <a class="btn btn-ghost" href="properties/gayatri-nagar-plots-vizag-vmrda">Back to the property</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="xp-foot"><p>Images are artist's impressions; The Lucids Resort and amenities are proposed and subject to approval. Satellite imagery: Esri, Maxar, Earthstar Geographics. &copy; 2026 MegEstates</p></footer>
+</body>
+</html>

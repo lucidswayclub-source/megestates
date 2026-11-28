@@ -12,6 +12,7 @@ $nav = ['/properties' => 'Properties', '/nri' => 'NRI desk', '/blog' => 'Blog', 
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className += ' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= h($title) ?></title>
 <meta name="description" content="<?= h($description) ?>">

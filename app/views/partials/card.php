@@ -2,7 +2,7 @@
 // A property card for grids. $p is a properties row.
 $facts = array_filter([area_text($p), $p['units_total'] ? $p['units_total'] . ($p['type'] === 'plots' ? ' plots' : ' units') : '', COMMUNITY_TYPES[$p['community']] ?? '']);
 ?>
-<article class="card">
+<article class="card" data-reveal>
   <a class="card-link" href="<?= url('/properties/' . $p['slug']) ?>">
     <div class="card-img">
       <?php if ($p['cover_image']): ?>

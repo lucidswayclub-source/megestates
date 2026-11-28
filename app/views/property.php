@@ -13,6 +13,7 @@ $facts = array_filter([
 $mapUrl = $p['lat'] && $p['lng'] ? 'https://www.google.com/maps/search/?api=1&query=' . $p['lat'] . ',' . $p['lng'] : ($p['location'] ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($p['title'] . ', ' . $p['location']) : '');
 $waText = 'Hi, I would like the price and details of ' . $p['title'] . ($p['location'] ? ', ' . $p['location'] : '') . '.';
 $total = count($images);
+$tourHref = $p['tour_url'] ? (preg_match('#^https?://#', $p['tour_url']) ? $p['tour_url'] : url($p['tour_url'])) : '';
 ?>
 <nav class="crumbs wrap" aria-label="Breadcrumb">
   <a href="<?= url('/') ?>">Home</a><span>/</span><a href="<?= url('/properties') ?>">Properties</a><span>/</span><span aria-current="page"><?= h($p['title']) ?></span>
@@ -47,13 +48,14 @@ $total = count($images);
     <?php endforeach ?>
   </div>
   <?php if ($total > 1): ?><button type="button" class="g-all" data-index="0">View all <?= $total ?> photos</button><?php endif ?>
+  <?php if ($p['tour_url']): ?><a class="g-tour" href="<?= h($tourHref) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the fly-in</a><?php endif ?>
   <?php if ($p['image_note']): ?><p class="img-note"><?= h($p['image_note']) ?></p><?php endif ?>
 </section>
 <?php endif ?>
 
 <div class="wrap prop-grid">
   <div class="pf-top">
-    <dl class="keyfacts">
+    <dl class="keyfacts" data-reveal>
       <?php foreach ($facts as [$k, $v]): ?><div><dt><?= h($k) ?></dt><dd><?= h($v) ?></dd></div><?php endforeach ?>
     </dl>
     <?php if ($p['price_note']): ?><p class="price-note"><?= h($p['price_note']) ?></p><?php endif ?>
@@ -90,7 +92,7 @@ $total = count($images);
   </aside>
 
   <div class="pf-rest">
-    <section class="pblock" id="overview">
+    <section class="pblock" id="overview" data-reveal>
       <h2>Overview</h2>
       <?php if ($highlights): ?>
         <ul class="ticks ticks-2"><?php foreach ($highlights as $hl): ?><li><?= h($hl) ?></li><?php endforeach ?></ul>
@@ -101,7 +103,7 @@ $total = count($images);
       <?php endif ?>
       <?php if ($p['tour_url'] || $p['video_url'] || $p['brochure_url']): ?>
         <p class="media-links">
-          <?php if ($p['tour_url']): ?><a class="btn btn-line" href="<?= h(preg_match('#^https?://#', $p['tour_url']) ? $p['tour_url'] : url($p['tour_url'])) ?>">Explore in 3D</a><?php endif ?>
+          <?php if ($p['tour_url']): ?><a class="btn btn-line" href="<?= h($tourHref) ?>">Watch the fly-in</a><?php endif ?>
           <?php if ($p['video_url']): ?><a class="btn btn-line" href="<?= h($p['video_url']) ?>" target="_blank" rel="noopener">Watch the video</a><?php endif ?>
           <?php if ($p['brochure_url']): ?><a class="btn btn-line" href="#enquire" data-interest="price">Get the brochure</a><?php endif ?>
         </p>
@@ -109,14 +111,14 @@ $total = count($images);
     </section>
 
     <?php if ($amenities): ?>
-    <section class="pblock" id="amenities">
+    <section class="pblock" id="amenities" data-reveal>
       <h2>Amenities</h2>
       <ul class="amenity-list"><?php foreach ($amenities as $am): ?><li><?= h($am) ?></li><?php endforeach ?></ul>
     </section>
     <?php endif ?>
 
     <?php if ($p['layout_image']): ?>
-    <section class="pblock" id="layout">
+    <section class="pblock" id="layout" data-reveal>
       <h2>Layout plan</h2>
       <a class="layout-img" href="<?= h(img_src($p['layout_image'], 1600)) ?>" target="_blank" rel="noopener">
         <img src="<?= h(img_src($p['layout_image'], 1600)) ?>" alt="Layout plan of <?= h($p['title']) ?>" loading="lazy">
@@ -126,7 +128,7 @@ $total = count($images);
     <?php endif ?>
 
     <?php if ($mapUrl): ?>
-    <section class="pblock" id="location">
+    <section class="pblock" id="location" data-reveal>
       <h2>Location</h2>
       <p><?= h($p['location']) ?></p>
       <?php if ($p['lat'] && $p['lng']): ?>
@@ -139,7 +141,7 @@ $total = count($images);
     <?php endif ?>
 
     <?php if ($faqs): ?>
-    <section class="pblock" id="faqs">
+    <section class="pblock" id="faqs" data-reveal>
       <h2>Questions buyers ask</h2>
       <?php foreach ($faqs as $f): ?>
         <details class="faq"><summary><?= h($f['q']) ?></summary><p><?= h($f['a']) ?></p></details>

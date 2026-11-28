@@ -36,7 +36,7 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="sec-head sec-head-row">
+    <div class="sec-head sec-head-row" data-reveal>
       <h2 class="h2">Our projects</h2>
       <a class="link-arrow" href="<?= url('/properties') ?>">All properties</a>
     </div>
